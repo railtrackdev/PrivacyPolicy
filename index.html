@@ -226,7 +226,7 @@
         const policies = {
             it: `# Norme sulla privacy per Railtrack
 
-Ultimo aggiornamento: 8 maggio 2026
+Ultimo aggiornamento: 20 ottobre 2026
 
 ## 1. Introduzione
 Railtrack si impegna a proteggere la tua privacy. Questa informativa sulla privacy spiega come raccogliamo, utilizziamo e condividiamo i tuoi dati quando utilizzi l'app Railtrack.
@@ -235,7 +235,7 @@ Railtrack si impegna a proteggere la tua privacy. Questa informativa sulla priva
 L'app Railtrack raccoglie i seguenti tipi di dati:
 
 ### a. Posizione del dispositivo
-L'app utilizza i servizi di localizzazione (GPS) per identificare la stazione ferroviaria più vicina alla tua posizione attuale. Questi dati vengono elaborati esclusivamente in tempo reale e localmente sul dispositivo per fornire suggerimenti pertinenti; non vengono MAI inviati o memorizzati sui nostri server.
+L'app utilizza i servizi di localizzazione (GPS) per identificare la stazione ferroviaria più vicina alla tua posizione attuale. Questi dati vengono elaborati localmente sul dispositivo per fornire suggerimenti pertinenti e non vengono MAI inviati o memorizzati sui nostri server. Una posizione approssimativa può essere conservata localmente nei termini indicati al punto c.
 
 ### b. Informazioni sul dispositivo e sull'utilizzo
 Quando invii volontariamente una segnalazione di errore o un feedback tramite l'app, raccogliamo le seguenti informazioni per aiutarci a diagnosticare e risolvere i problemi:
@@ -244,6 +244,16 @@ Quando invii volontariamente una segnalazione di errore o un feedback tramite l'
 - Versione dell'app
 - Timestamp della segnalazione
 - Titolo e descrizione forniti dall'utente
+
+#### Segnalazione di errori dal pop up di errore
+Quando l'app mostra un messaggio di errore, puoi scegliere di toccare "Segnala il problema". **Nulla viene inviato automaticamente:** prima dell'invio ti viene chiesta una conferma esplicita che elenca i dati che verranno trasmessi. Se confermi, la segnalazione include automaticamente:
+- l'errore e i suoi dettagli tecnici (tipo di errore, messaggio, indirizzo e metodo della richiesta di rete, codice di stato e parte iniziale della risposta del server, traccia dell'errore);
+- il punto dell'app in cui si è verificato e ciò che stavi facendo (ad esempio la stazione, il treno o il testo cercato, l'origine e la destinazione di un viaggio e l'orario scelto);
+- versione di Android e del sistema, marca, modello e caratteristiche tecniche del dispositivo (hardware, architettura, se è un dispositivo fisico);
+- versione e build dell'app, tipo di build e lingua dell'app;
+- data, ora e fuso orario.
+
+Questi dati non includono il tuo nome, il tuo indirizzo email, la tua posizione GPS o identificativi pubblicitari. Il testo cercato e i codici di stazioni e treni possono comunque essere inclusi, perché fanno parte del contesto dell'errore. Se non tocchi il pulsante o non confermi, non viene inviato nulla.
 
 Inoltre, i servizi pubblicitari di terze parti possono raccogliere identificativi del dispositivo (come l'ID pubblicitario di Android) per finalità di analisi e personalizzazione degli annunci.
 
@@ -255,6 +265,8 @@ L'app memorizza esclusivamente sul tuo dispositivo i seguenti dati per consentir
 - Stato del completamento dell'onboarding
 - Versione dell'ultimo changelog visualizzato
 - Preferenze di notifica e aggiornamento automatico
+- Registro diagnostico del tracciamento in tempo reale: data e ora degli aggiornamenti non riusciti o in ritardo e stato del dispositivo rilevante per il funzionamento in background (risparmio energetico, ottimizzazione della batteria, livello di carica, connettività di rete)
+- Dati d'utilizzo delle stazioni e dei treni consultati: elemento consultato, data e ora e, qualora l'autorizzazione alla localizzazione sia già stata concessa, una posizione approssimativa. Tali dati sono conservati in forma cifrata e possono essere inclusi nel backup del dispositivo gestito dall'utente presso il proprio fornitore (Google o Apple), sempre in forma cifrata
 
 Questi dati risiedono unicamente nella memoria locale del tuo smartphone e non vengono mai sincronizzati con servizi cloud esterni gestiti da noi.
 
@@ -262,6 +274,8 @@ Questi dati risiedono unicamente nella memoria locale del tuo smartphone e non v
 I dati vengono trattati esclusivamente per:
 - Fornire le funzionalità principali dell'app (es. ricerca stazioni vicine).
 - Migliorare la stabilità dell'app e correggere eventuali bug tramite le segnalazioni inviate.
+- Verificare, esclusivamente in locale sul dispositivo, il corretto funzionamento del tracciamento in tempo reale.
+- Personalizzare, esclusivamente in locale sul dispositivo, la presentazione dei contenuti dell'app sulla base delle abitudini d'uso.
 - Mostrare annunci pubblicitari pertinenti tramite i servizi di terze parti.
 
 Utilizziamo metodi moderni di crittografia (HTTPS) per la trasmissione di qualsiasi dato verso i nostri servizi cloud.
@@ -278,7 +292,8 @@ Non vendiamo i tuoi dati personali a terze parti. I dati sono condivisi con i fo
 
 ## 6. Conservazione ed eliminazione dei dati
 - **Dati locali:** Le preferenze e i dati memorizzati localmente possono essere eliminati in qualsiasi momento cancellando i dati dell'app dalle impostazioni di Android o disinstallando l'app.
-- **Segnalazioni:** Le segnalazioni inviate tramite Firestore sono conservate per il tempo necessario alla risoluzione del problema segnalato. Puoi richiedere l'eliminazione di eventuali dati inviati contattandoci all'indirizzo fornito di seguito.
+- **Dati d'utilizzo:** Sono conservati per un periodo massimo di 180 giorni e possono essere eliminati in qualsiasi momento dalle impostazioni dell'app.
+- **Segnalazioni:** Le segnalazioni, manuali o generate dal pulsante "Segnala il problema" del pop up di errore, inviate tramite Firestore sono conservate per il tempo necessario alla risoluzione del problema segnalato. Puoi richiedere l'eliminazione di eventuali dati inviati contattandoci all'indirizzo fornito di seguito.
 
 ## 7. Diritti dell'utente
 In conformità con il GDPR e altre leggi vigenti sulla protezione dei dati, hai il diritto di accedere, rettificare o richiedere l'eliminazione dei tuoi dati. Poiché l'app non richiede la creazione di un account, la maggior parte dei dati è gestibile direttamente tramite il dispositivo.
@@ -291,7 +306,7 @@ railtrack.dev@gmail.com
 *Nota: Questa informativa è soggetta a modifiche. Ti consigliamo di consultarla regolarmente.*`,
             en: `# Privacy Policy for Railtrack
 
-Last updated: May 8, 2026
+Last updated: October 20, 2026
 
 ## 1. Introduction
 Railtrack is committed to protecting your privacy. This privacy policy explains how we collect, use, and share your data when you use the Railtrack app.
@@ -300,7 +315,7 @@ Railtrack is committed to protecting your privacy. This privacy policy explains 
 The Railtrack app collects the following types of data:
 
 ### a. Device Location
-The app uses location services (GPS) to identify the nearest train station to your current location. This data is processed exclusively in real-time and locally on the device to provide relevant suggestions; it is NEVER sent to or stored on our servers.
+The app uses location services (GPS) to identify the nearest train station to your current location. This data is processed locally on the device to provide relevant suggestions and is NEVER sent to or stored on our servers. An approximate location may be stored locally under the terms set out in point c.
 
 ### b. Device and Usage Information
 When you voluntarily submit a bug report or feedback through the app, we collect the following information to help us diagnose and resolve issues:
@@ -309,6 +324,16 @@ When you voluntarily submit a bug report or feedback through the app, we collect
 - App version
 - Report timestamp
 - Title and description provided by the user
+
+#### Reporting errors from the error pop-up
+When the app shows an error message, you can choose to tap "Report this problem". **Nothing is sent automatically:** before sending, you are asked for an explicit confirmation that lists the data that will be transmitted. If you confirm, the report automatically includes:
+- the error and its technical details (error type, message, address and method of the network request, status code and the beginning of the server's response, error trace);
+- the part of the app where it happened and what you were doing (for example the station, train or text you searched for, the origin and destination of a journey and the chosen time);
+- Android and system version, device brand, model and technical characteristics (hardware, architecture, whether it is a physical device);
+- app version and build, build type and app language;
+- date, time and time zone.
+
+This data does not include your name, your email address, your GPS location or advertising identifiers. The searched text and station or train codes may still be included, as they are part of the error's context. If you do not tap the button or do not confirm, nothing is sent.
 
 Additionally, third-party advertising services may collect device identifiers (such as the Android Advertising ID) for analysis and ad personalization purposes.
 
@@ -320,6 +345,8 @@ The app stores the following data exclusively on your device to enable its funct
 - Onboarding completion status
 - Last viewed changelog version
 - Notification and auto-refresh preferences
+- Real-time tracking diagnostic log: date and time of delayed or failed updates and the device state relevant to background operation (power saving, battery optimization, battery level, network connectivity)
+- Usage data for the stations and trains consulted: the item consulted, date and time and, where location permission has already been granted, an approximate location. Such data is stored in encrypted form and may be included in the device backup managed by the user with their own provider (Google or Apple), always in encrypted form
 
 This data resides solely in your smartphone's local memory and is never synchronized with external cloud services managed by us.
 
@@ -327,6 +354,8 @@ This data resides solely in your smartphone's local memory and is never synchron
 Data is processed exclusively to:
 - Provide core app functionality (e.g., searching for nearby stations).
 - Improve app stability and fix bugs through submitted reports.
+- Verify, exclusively locally on the device, that real-time tracking works correctly.
+- Personalize, exclusively locally on the device, the presentation of the app's content based on usage habits.
 - Display relevant advertisements through third-party services.
 
 We use modern encryption methods (HTTPS) for the transmission of any data to our cloud services.
@@ -343,7 +372,8 @@ We do not sell your personal data to third parties. Data is shared with the serv
 
 ## 6. Data Retention and Deletion
 - **Local Data:** Preferences and data stored locally can be deleted at any time by clearing the app data from Android settings or by uninstalling the app.
-- **Reports:** Reports sent via Firestore are kept for the time necessary to resolve the reported issue. You can request the deletion of any submitted data by contacting us at the address provided below.
+- **Usage Data:** It is kept for a maximum of 180 days and can be deleted at any time from the app's settings.
+- **Reports:** Reports, whether manual or generated by the "Report this problem" button in the error pop-up, sent via Firestore are kept for the time necessary to resolve the reported issue. You can request the deletion of any submitted data by contacting us at the address provided below.
 
 ## 7. User Rights
 In accordance with GDPR and other applicable data protection laws, you have the right to access, rectify, or request the deletion of your data. Since the app does not require account creation, most data is manageable directly through your device.
