@@ -1,6 +1,6 @@
 # Norme sulla privacy per Railtrack
 
-Ultimo aggiornamento: 20 ottobre 2026
+Ultimo aggiornamento: 30 ottobre 2026
 
 ## 1. Introduzione
 Railtrack si impegna a proteggere la tua privacy. Questa informativa sulla privacy spiega come raccogliamo, utilizziamo e condividiamo i tuoi dati quando utilizzi l'app Railtrack.
@@ -39,7 +39,7 @@ L'app memorizza esclusivamente sul tuo dispositivo i seguenti dati per consentir
 - Stato del completamento dell'onboarding
 - Versione dell'ultimo changelog visualizzato
 - Preferenze di notifica e aggiornamento automatico
-- Registro diagnostico del tracciamento in tempo reale: data e ora degli aggiornamenti non riusciti o in ritardo e stato del dispositivo rilevante per il funzionamento in background (risparmio energetico, ottimizzazione della batteria, livello di carica, connettività di rete)
+- Registro del tracciamento in tempo reale: data e tipo generico (senza orario e senza informazioni sul treno, sulla posizione o sul dispositivo) delle volte in cui il telefono ha rallentato o interrotto gli aggiornamenti in background
 - Dati d'utilizzo delle stazioni e dei treni consultati: elemento consultato, data e ora e, qualora l'autorizzazione alla localizzazione sia già stata concessa, una posizione approssimativa. Tali dati sono conservati in forma cifrata e possono essere inclusi nel backup del dispositivo gestito dall'utente presso il proprio fornitore (Google o Apple), sempre in forma cifrata
 
 Questi dati risiedono unicamente nella memoria locale del tuo smartphone e non vengono mai sincronizzati con servizi cloud esterni gestiti da noi.

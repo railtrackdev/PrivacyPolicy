@@ -1,6 +1,6 @@
 # Privacy Policy for Railtrack
 
-Last updated: October 20, 2026
+Last updated: October 30, 2026
 
 ## 1. Introduction
 Railtrack is committed to protecting your privacy. This privacy policy explains how we collect, use, and share your data when you use the Railtrack app.
@@ -39,7 +39,7 @@ The app stores the following data exclusively on your device to enable its funct
 - Onboarding completion status
 - Last viewed changelog version
 - Notification and auto-refresh preferences
-- Real-time tracking diagnostic log: date and time of delayed or failed updates and the device state relevant to background operation (power saving, battery optimization, battery level, network connectivity)
+- Real-time tracking log: date and generic type (with no time of day and no information about the train, the location or the device) of the times your phone slowed down or interrupted background updates
 - Usage data for the stations and trains consulted: the item consulted, date and time and, where location permission has already been granted, an approximate location. Such data is stored in encrypted form and may be included in the device backup managed by the user with their own provider (Google or Apple), always in encrypted form
 
 This data resides solely in your smartphone's local memory and is never synchronized with external cloud services managed by us.
