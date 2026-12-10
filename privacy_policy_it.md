@@ -1,6 +1,6 @@
 # Norme sulla privacy per Railtrack
 
-Ultimo aggiornamento: 30 ottobre 2026
+Ultimo aggiornamento: 10 dicembre 2026
 
 ## 1. Introduzione
 Railtrack si impegna a proteggere la tua privacy. Questa informativa sulla privacy spiega come raccogliamo, utilizziamo e condividiamo i tuoi dati quando utilizzi l'app Railtrack.
@@ -29,7 +29,7 @@ Quando l'app mostra un messaggio di errore, puoi scegliere di toccare "Segnala i
 
 Questi dati non includono il tuo nome, il tuo indirizzo email, la tua posizione GPS o identificativi pubblicitari. Il testo cercato e i codici di stazioni e treni possono comunque essere inclusi, perché fanno parte del contesto dell'errore. Se non tocchi il pulsante o non confermi, non viene inviato nulla.
 
-Inoltre, i servizi pubblicitari di terze parti possono raccogliere identificativi del dispositivo (come l'ID pubblicitario di Android) per finalità di analisi e personalizzazione degli annunci.
+Inoltre, i servizi pubblicitari di terze parti possono raccogliere identificativi del dispositivo (come l'ID pubblicitario di Android o, su iOS, l'identificativo per gli inserzionisti, IDFA), dati sull'utilizzo relativi agli annunci mostrati e con cui interagisci e una posizione approssimativa ricavata dall'indirizzo IP, per la pubblicazione, la misurazione e la personalizzazione degli annunci. Su iOS l'IDFA è accessibile solo se consenti la richiesta "Consenti tracciamento" (App Tracking Transparency) mostrata dall'app; puoi cambiare la scelta in qualsiasi momento da Impostazioni di iOS > Privacy e sicurezza > Tracciamento. L'SDK pubblicitario e Firebase possono inoltre raccogliere report sui crash e dati tecnici di diagnostica e prestazioni, per mantenere stabili e funzionanti i servizi.
 
 ### c. Dati memorizzati localmente
 L'app memorizza esclusivamente sul tuo dispositivo i seguenti dati per consentirne il funzionamento e migliorare l'esperienza d'uso:
@@ -43,6 +43,18 @@ L'app memorizza esclusivamente sul tuo dispositivo i seguenti dati per consentir
 - Dati d'utilizzo delle stazioni e dei treni consultati: elemento consultato, data e ora e, qualora l'autorizzazione alla localizzazione sia già stata concessa, una posizione approssimativa. Tali dati sono conservati in forma cifrata e possono essere inclusi nel backup del dispositivo gestito dall'utente presso il proprio fornitore (Google o Apple), sempre in forma cifrata
 
 Questi dati risiedono unicamente nella memoria locale del tuo smartphone e non vengono mai sincronizzati con servizi cloud esterni gestiti da noi.
+
+### d. Tracciamento in tempo reale su iOS (Live Activity)
+Quando avvii il tracciamento di un treno su iPhone (Live Activity / Dynamic Island), il dispositivo apre una sessione temporanea sul nostro server di tracciamento (su Cloudflare Workers / Durable Objects) trasmettendo:
+- i dettagli del viaggio seguito (numero del treno, stazioni di origine/partenza/arrivo, ritardo iniziale, lingua e preferenze di aggiornamento e notifica);
+- il **push token** temporaneo della Live Activity generato da Apple per recapitare gli aggiornamenti;
+- l'**indirizzo IP** del dispositivo, letto automaticamente dalla richiesta al server.
+
+Questi dati vengono utilizzati esclusivamente per interrogare periodicamente lo stato del treno e inviare gli aggiornamenti della Live Activity tramite **Apple Push Notification service (APNs)**. Per consentire alle API pubbliche di ViaggiaTreno/Trenitalia di rispondere correttamente come se la richiesta provenisse dal telefono, l'indirizzo IP viene inoltrato temporaneamente (via `X-Forwarded-For` / `CF-Connecting-IP`) attraverso il nostro proxy web durante la sessione di tracciamento e non viene utilizzato per profilazione né analisi. Tutti i dati della sessione (viaggio, push token e indirizzo IP) vengono eliminati automaticamente e definitivamente al termine del viaggio, all'interruzione manuale del tracciamento o comunque entro un massimo di 12 ore.
+
+Se attivi le **automazioni programmate su iOS** (avvio automatico della Live Activity tramite *push-to-start*), il server conserva inoltre le regole dell'automazione, le preferenze di tracciamento, il push-to-start token e l'indirizzo IP del dispositivo per poter interrogare ViaggiaTreno all'orario previsto e avviare la sessione di tracciamento. L'indirizzo IP associato alle automazioni viene eliminato automaticamente dopo **7 giorni** senza aggiornamenti dall'app, mentre le regole e il token vengono eliminati quando disattivi tutte le automazioni, quando le elimini dall'app o dopo 30 giorni senza aggiornamenti dall'app.
+
+Le automazioni su iOS sono riservate agli abbonati **RailTrack+**. Per verificarlo, quando invii le automazioni l'app trasmette al server la ricevuta dell'abbonamento firmata da Apple (contiene l'identificativo della transazione, il prodotto e le date di acquisto e scadenza) oppure, per gli abbonamenti attivati direttamente da noi, l'identificativo di installazione Firebase. Il server verifica la ricevuta con Apple (App Store Server API) o l'attivazione su Firebase e conserva solo il tipo di abbonamento, la data di scadenza e l'identificativo della transazione o dell'installazione, che vengono eliminati insieme agli altri dati delle automazioni.
 
 ## 3. Modalità di trattamento e finalità
 I dati vengono trattati esclusivamente per:
@@ -59,7 +71,10 @@ Railtrack utilizza i seguenti servizi di terze parti per il suo funzionamento:
 
 - **Google Firebase (Cloud Firestore & Remote Config):** Utilizzato per la ricezione delle segnalazioni di errore e per la configurazione dinamica dell'app.
 - **Google AdMob:** Utilizzato per mostrare annunci pubblicitari. AdMob può raccogliere dati sull'utilizzo e identificativi del dispositivo per la personalizzazione degli annunci. Consulta le [Norme sulla privacy di Google](https://policies.google.com/privacy) per ulteriori dettagli.
-- **API ViaggiaTreno/Trenitalia:** L'app interroga API pubbliche per fornire informazioni in tempo reale sui treni. Non vengono inviati dati personali a questi servizi durante le query.
+- **Cloudflare (Workers & Durable Objects):** Utilizzato per il proxy web e per il server temporaneo di tracciamento delle Live Activity su iOS. Consulta l'[Informativa sulla privacy di Cloudflare](https://www.cloudflare.com/privacypolicy/) per ulteriori dettagli.
+- **Apple Push Notification service (APNs):** Utilizzato su iOS per recapitare gli aggiornamenti in tempo reale alla Live Activity tramite il push token temporaneo.
+- **Apple App Store Server API:** Utilizzata su iOS per verificare lo stato dell'abbonamento RailTrack+ necessario per le automazioni.
+- **API ViaggiaTreno/Trenitalia e Trenord:** L'app (e, su iOS durante una Live Activity, il server di tracciamento) interroga API pubbliche per fornire informazioni in tempo reale sui treni. Non vengono inviati account o dati identificativi dell'utente; su iOS il server di tracciamento inoltra temporaneamente l'indirizzo IP del dispositivo durante la sessione attiva al solo scopo tecnico di ottenere i dati del treno.
 
 ## 5. Condivisione dei dati
 Non vendiamo i tuoi dati personali a terze parti. I dati sono condivisi con i fornitori di servizi sopra menzionati solo nella misura necessaria per il funzionamento dell'app e dei servizi pubblicitari. I dati possono essere condivisi se richiesto dalla legge o per proteggere i nostri diritti legali.
@@ -68,6 +83,8 @@ Non vendiamo i tuoi dati personali a terze parti. I dati sono condivisi con i fo
 - **Dati locali:** Le preferenze e i dati memorizzati localmente possono essere eliminati in qualsiasi momento cancellando i dati dell'app dalle impostazioni di Android o disinstallando l'app.
 - **Dati d'utilizzo:** Sono conservati per un periodo massimo di 180 giorni e possono essere eliminati in qualsiasi momento dalle impostazioni dell'app.
 - **Segnalazioni:** Le segnalazioni, manuali o generate dal pulsante "Segnala il problema" del pop up di errore, inviate tramite Firestore sono conservate per il tempo necessario alla risoluzione del problema segnalato. Puoi richiedere l'eliminazione di eventuali dati inviati contattandoci all'indirizzo fornito di seguito.
+- **Sessioni di tracciamento iOS (Live Activity):** I dati della sessione sul server (dettagli del viaggio, push token e indirizzo IP) vengono cancellati automaticamente e definitivamente quando il treno arriva a destinazione, quando interrompi il tracciamento o al più tardi dopo 12 ore.
+- **Automazioni iOS:** L'indirizzo IP associato alle automazioni viene eliminato automaticamente dopo **7 giorni** senza aggiornamenti dall'app; le regole delle automazioni, il push-to-start token e i dati di verifica dell'abbonamento vengono eliminati dal server quando disattivi tutte le automazioni, quando richiedi la rimozione dall'app o automaticamente dopo 30 giorni di inattività dall'app.
 
 ## 7. Diritti dell'utente
 In conformità con il GDPR e altre leggi vigenti sulla protezione dei dati, hai il diritto di accedere, rettificare o richiedere l'eliminazione dei tuoi dati. Poiché l'app non richiede la creazione di un account, la maggior parte dei dati è gestibile direttamente tramite il dispositivo.
