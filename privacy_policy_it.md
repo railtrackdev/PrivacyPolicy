@@ -1,6 +1,6 @@
 # Norme sulla privacy per Railtrack
 
-Ultimo aggiornamento: 10 dicembre 2026
+Ultimo aggiornamento: 18 dicembre 2026
 
 ## 1. Introduzione
 Railtrack si impegna a proteggere la tua privacy. Questa informativa sulla privacy spiega come raccogliamo, utilizziamo e condividiamo i tuoi dati quando utilizzi l'app Railtrack.
@@ -69,12 +69,13 @@ Utilizziamo metodi moderni di crittografia (HTTPS) per la trasmissione di qualsi
 ## 4. Servizi di terze parti
 Railtrack utilizza i seguenti servizi di terze parti per il suo funzionamento:
 
-- **Google Firebase (Cloud Firestore & Remote Config):** Utilizzato per la ricezione delle segnalazioni di errore e per la configurazione dinamica dell'app.
+- **Google Firebase (Cloud Firestore, Remote Config & Installations):** Utilizzato per la ricezione delle segnalazioni di errore, per la configurazione dinamica dell'app e per verificare gli abbonamenti RailTrack+ attivati direttamente da noi: all'avvio l'app legge, tramite l'identificativo di installazione Firebase, solo l'eventuale attivazione della propria installazione.
 - **Google AdMob:** Utilizzato per mostrare annunci pubblicitari. AdMob può raccogliere dati sull'utilizzo e identificativi del dispositivo per la personalizzazione degli annunci. Consulta le [Norme sulla privacy di Google](https://policies.google.com/privacy) per ulteriori dettagli.
-- **Cloudflare (Workers & Durable Objects):** Utilizzato per il proxy web e per il server temporaneo di tracciamento delle Live Activity su iOS. Consulta l'[Informativa sulla privacy di Cloudflare](https://www.cloudflare.com/privacypolicy/) per ulteriori dettagli.
+- **Cloudflare (Workers & Durable Objects):** Utilizzato per il proxy web e per il server temporaneo di tracciamento delle Live Activity su iOS. Il proxy inoltra le richieste solo ai servizi ferroviari e sugli scioperi elencati sotto ed è usato dal server di tracciamento su iOS e dalla versione web dell'app; l'indirizzo IP del dispositivo viene inoltrato a tali servizi solo per la singola richiesta e non viene conservato. Consulta l'[Informativa sulla privacy di Cloudflare](https://www.cloudflare.com/privacypolicy/) per ulteriori dettagli.
 - **Apple Push Notification service (APNs):** Utilizzato su iOS per recapitare gli aggiornamenti in tempo reale alla Live Activity tramite il push token temporaneo.
 - **Apple App Store Server API:** Utilizzata su iOS per verificare lo stato dell'abbonamento RailTrack+ necessario per le automazioni.
-- **API ViaggiaTreno/Trenitalia e Trenord:** L'app (e, su iOS durante una Live Activity, il server di tracciamento) interroga API pubbliche per fornire informazioni in tempo reale sui treni. Non vengono inviati account o dati identificativi dell'utente; su iOS il server di tracciamento inoltra temporaneamente l'indirizzo IP del dispositivo durante la sessione attiva al solo scopo tecnico di ottenere i dati del treno.
+- **Servizi sugli scioperi (Ministero delle Infrastrutture e dei Trasporti e Commissione di Garanzia Sciopero, CGSSE):** L'app consulta i calendari pubblici degli scioperi dei trasporti; non viene inviato alcun dato dell'utente oltre alla normale richiesta di rete.
+- **API ViaggiaTreno/Trenitalia (incluso LeFrecce) e Trenord:** L'app (e, su iOS durante una Live Activity, il server di tracciamento) interroga API pubbliche per fornire informazioni in tempo reale sui treni. Non vengono inviati account o dati identificativi dell'utente; su iOS il server di tracciamento inoltra temporaneamente l'indirizzo IP del dispositivo durante la sessione attiva al solo scopo tecnico di ottenere i dati del treno.
 
 ## 5. Condivisione dei dati
 Non vendiamo i tuoi dati personali a terze parti. I dati sono condivisi con i fornitori di servizi sopra menzionati solo nella misura necessaria per il funzionamento dell'app e dei servizi pubblicitari. I dati possono essere condivisi se richiesto dalla legge o per proteggere i nostri diritti legali.
